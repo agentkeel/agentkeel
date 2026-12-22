@@ -1,0 +1,55 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "**/*.{js,mjs,cjs,ts,tsx,json,jsonc}",
+      "!commitlint.config.mjs",
+      "!.claude",
+      "!.mcp.json",
+      "!.release-please-manifest.json",
+      "!release-please-config.json"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "suspicious": { "noExplicitAny": "error" },
+      "style": { "noNonNullAssertion": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**/packages/policy/src/**",
+        "**/packages/core/src/**",
+        "!**/*.test.ts",
+        "!**/*.bench.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Date": "policy and core are pure: take time from the Clock port.",
+                  "performance": "policy and core are pure: take time from the Clock port.",
+                  "setTimeout": "policy and core are pure: no timers.",
+                  "setInterval": "policy and core are pure: no timers.",
+                  "process": "policy and core are pure: no process access.",
+                  "fetch": "policy and core are pure: no network.",
+                  "globalThis": "policy and core are pure: no ambient globals.",
+                  "setImmediate": "policy and core are pure: no timers.",
+                  "queueMicrotask": "policy and core are pure: no scheduling."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

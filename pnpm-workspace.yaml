@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+
+# pnpm runs dependency install scripts only for the packages listed here.
+allowBuilds:
+  esbuild: true
+  lefthook: true

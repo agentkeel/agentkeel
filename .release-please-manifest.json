@@ -4,6 +4,7 @@
   "packages/core": "0.0.1",
   "packages/sdk": "0.0.1",
   "packages/hub": "0.0.1",
+  "packages/store-sqlite": "0.0.1",
   "packages/mcp-proxy": "0.0.1",
   "packages/cli": "0.0.1",
   "python/agentkeel": "0.0.1"

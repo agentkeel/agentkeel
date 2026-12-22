@@ -1,0 +1,22 @@
+{
+  "name": "@agentkeel/dashboard",
+  "version": "0.0.1",
+  "description": "Local dashboard (placeholder).",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentkeel/agentkeel.git",
+    "directory": "packages/dashboard"
+  },
+  "homepage": "https://github.com/agentkeel/agentkeel#readme",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --build",
+    "dev": "tsc --build --watch",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@agentkeel/spec": "workspace:*"
+  }
+}

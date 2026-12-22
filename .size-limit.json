@@ -1,0 +1,8 @@
+[
+  {
+    "name": "@agentkeel/sdk (minified)",
+    "path": "packages/sdk/dist/index.js",
+    "limit": "200 KB",
+    "brotli": false
+  }
+]

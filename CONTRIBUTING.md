@@ -17,17 +17,22 @@ bug reports, docs, policy packs, plugins, tests, reviews and code.
 
 ## Development setup
 
-Requirements: Node.js 22 or 24, pnpm (via `corepack enable`), Python 3.11+ and
-[uv](https://docs.astral.sh/uv/) for the Python SDK, Git.
+Requirements: Git and Node.js 22.19 or later (22.x), or 24.11 or later, with pnpm via
+`corepack enable`. The Python SDK (v0.2) will also need Python 3.11+ and
+[uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/<your-fork>/agentkeel.git
 cd agentkeel
 corepack enable
 pnpm install
-pnpm test          # all TypeScript tests
-pnpm dev           # watch mode
-cd python/agentkeel && uv sync && uv run pytest   # Python SDK
+pnpm build       # all packages (Turborepo, cached)
+pnpm test        # all TypeScript tests; add `-- --coverage` for coverage
+pnpm test:watch
+pnpm lint        # Biome and the layering rules
+pnpm typecheck
+pnpm size        # SDK bundle budget
+pnpm dev         # rebuild on change
 ```
 
 ## Making a change

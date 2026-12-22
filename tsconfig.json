@@ -1,0 +1,35 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/spec"
+    },
+    {
+      "path": "packages/policy"
+    },
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/sdk"
+    },
+    {
+      "path": "packages/hub"
+    },
+    {
+      "path": "packages/store-sqlite"
+    },
+    {
+      "path": "packages/mcp-proxy"
+    },
+    {
+      "path": "packages/cli"
+    },
+    {
+      "path": "packages/dashboard"
+    },
+    {
+      "path": "./tsconfig.repo.json"
+    }
+  ]
+}

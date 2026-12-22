@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "build/types",
+    "tsBuildInfoFile": "build/types/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../spec"
+    },
+    {
+      "path": "../policy"
+    },
+    {
+      "path": "../core"
+    },
+    {
+      "path": "../store-sqlite"
+    }
+  ]
+}
