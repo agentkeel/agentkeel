@@ -8,8 +8,7 @@
       "!.claude",
       "!.mcp.json",
       "!.release-please-manifest.json",
-      "!release-please-config.json",
-      "!tests/fixtures"
+      "!release-please-config.json"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
@@ -41,7 +40,10 @@
                   "setTimeout": "policy and core are pure: no timers.",
                   "setInterval": "policy and core are pure: no timers.",
                   "process": "policy and core are pure: no process access.",
-                  "fetch": "policy and core are pure: no network."
+                  "fetch": "policy and core are pure: no network.",
+                  "globalThis": "policy and core are pure: no ambient globals.",
+                  "setImmediate": "policy and core are pure: no timers.",
+                  "queueMicrotask": "policy and core are pure: no scheduling."
                 }
               }
             }

@@ -44,6 +44,13 @@ module.exports = {
   forbidden: [
     ...layering,
     {
+      name: 'no-unresolvable-relative',
+      severity: 'error',
+      comment: 'A relative path that resolves to nothing can hide an import into a sibling.',
+      from: { path: '^packages/' },
+      to: { path: '^\\.', couldNotResolve: true },
+    },
+    {
       name: 'pure-no-node-builtins',
       severity: 'error',
       comment: 'policy and core do no I/O: use a port instead (CLAUDE.md).',

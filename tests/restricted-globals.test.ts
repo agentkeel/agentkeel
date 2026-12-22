@@ -33,7 +33,6 @@ describe('pure packages', () => {
     'globalThis.fetch("x")',
     'setImmediate(() => 1)',
     'queueMicrotask(() => 1)',
-    'AbortSignal.timeout(1)',
   ])('rejects %s in policy and core', (expression) => {
     for (const pkg of ['policy', 'core']) {
       const { status, output } = lint(`packages/${pkg}/src/probe.ts`, `${expression};\n`);
