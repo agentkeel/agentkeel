@@ -128,6 +128,24 @@ pip install agentkeel   # Python (from v0.2)
 
 Details in [ROADMAP.md](ROADMAP.md).
 
+## Development
+
+You need Git and Node.js 22.19 or later (22.x), or 24.11 or later.
+
+```bash
+corepack enable
+pnpm install
+pnpm build       # all packages (Turborepo, cached)
+pnpm test        # all TypeScript tests; add `-- --coverage` for coverage
+pnpm test:watch
+pnpm lint        # Biome and the layering rules
+pnpm typecheck
+pnpm size        # SDK bundle budget
+pnpm dev         # rebuild on change
+```
+
+`pnpm bench`, `pnpm bench:compare` and `pnpm conformance` are placeholders for now.
+
 ## Contributing
 
 AgentKeel is built in public and contributions are welcome: code, docs, policy packs, plugins, red-team cases and feedback.
