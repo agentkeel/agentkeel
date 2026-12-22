@@ -25,16 +25,28 @@ afterEach(() => {
 });
 
 describe('pure packages', () => {
-  it.each(['Date.now()', 'performance.now()', 'setTimeout(() => 1, 1)', 'process.exit(1)'])(
-    'rejects %s in policy and core',
-    (expression) => {
-      for (const pkg of ['policy', 'core']) {
-        const { status, output } = lint(`packages/${pkg}/src/probe.ts`, `${expression};\n`);
-        expect(output).toContain('noRestrictedGlobals');
-        expect(status).not.toBe(0);
-      }
-    },
-  );
+  it.each([
+    'Date.now()',
+    'performance.now()',
+    'setTimeout(() => 1, 1)',
+    'process.exit(1)',
+    'globalThis.fetch("x")',
+    'setImmediate(() => 1)',
+    'queueMicrotask(() => 1)',
+    'AbortSignal.timeout(1)',
+  ])('rejects %s in policy and core', (expression) => {
+    for (const pkg of ['policy', 'core']) {
+      const { status, output } = lint(`packages/${pkg}/src/probe.ts`, `${expression};\n`);
+      expect(output).toContain('noRestrictedGlobals');
+      expect(status).not.toBe(0);
+    }
+  });
+
+  // Core ports take an AbortSignal (TDD §5.1); naming the type is not I/O.
+  it('allows AbortSignal as a type', () => {
+    const code = 'export type Wait = (signal: AbortSignal) => void;\n';
+    expect(lint('packages/core/src/probe.ts', code).status).toBe(0);
+  });
 
   it('allows them outside policy and core', () => {
     const { status, output } = lint('packages/hub/src/probe.ts', 'Date.now();\n');

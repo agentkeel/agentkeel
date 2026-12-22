@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -88,6 +89,24 @@ describe('layering rules', () => {
       'packages/dashboard/src/bad.ts': "import '@agentkeel/spec';\n",
     });
     expect(output).toContain('dashboard-spec-types-only');
+    expect(status).not.toBe(0);
+  });
+
+  it('has a rule for every package, so a new one cannot go unchecked', () => {
+    const { forbidden } = createRequire(import.meta.url)(config) as {
+      forbidden: { name: string }[];
+    };
+    const rules = forbidden.map((rule) => rule.name);
+    for (const name of readdirSync('packages')) {
+      expect(rules).toContain(`layering-${name}`);
+    }
+  });
+
+  it('rejects a relative import into an unbuilt sibling', () => {
+    const { status, output } = cruise({
+      'packages/core/src/bad.ts': "import '../../sdk/dist/index.js';\n",
+    });
+    expect(output).toContain('no-unresolvable-relative');
     expect(status).not.toBe(0);
   });
 
