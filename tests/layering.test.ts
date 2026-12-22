@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const config = resolve('.dependency-cruiser.cjs');
-const depcruise = resolve('node_modules/dependency-cruiser/bin/dependency-cruise.mjs');
+const depcruise = resolve('node_modules/dependency-cruiser/bin/dependency-cruiser.mjs');
 const roots: string[] = [];
 
 /** Writes a throwaway repository and runs the real layering rules on it. */
