@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/turbo/schema.json",
+  "globalDependencies": ["tsconfig.base.json", "vitest.shared.ts"],
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
+    "@agentkeel/dashboard#build": { "dependsOn": ["^build"], "outputs": ["build/**"] },
+    "test": { "dependsOn": ["^build"], "outputs": ["coverage/**"] },
+    "//#test:repo": { "cache": false },
+    "dev": { "cache": false, "persistent": true }
+  }
+}

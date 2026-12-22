@@ -209,6 +209,80 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(vite@7.3.8(@types/node@22.20.8)(jiti@2.7.0))
 
+  packages/cli:
+    dependencies:
+      '@agentkeel/hub':
+        specifier: workspace:*
+        version: link:../hub
+      '@agentkeel/mcp-proxy':
+        specifier: workspace:*
+        version: link:../mcp-proxy
+      '@agentkeel/sdk':
+        specifier: workspace:*
+        version: link:../sdk
+
+  packages/core:
+    dependencies:
+      '@agentkeel/policy':
+        specifier: workspace:*
+        version: link:../policy
+      '@agentkeel/spec':
+        specifier: workspace:*
+        version: link:../spec
+
+  packages/dashboard:
+    devDependencies:
+      '@agentkeel/spec':
+        specifier: workspace:*
+        version: link:../spec
+
+  packages/hub:
+    dependencies:
+      '@agentkeel/core':
+        specifier: workspace:*
+        version: link:../core
+      '@agentkeel/policy':
+        specifier: workspace:*
+        version: link:../policy
+      '@agentkeel/spec':
+        specifier: workspace:*
+        version: link:../spec
+      '@agentkeel/store-sqlite':
+        specifier: workspace:*
+        version: link:../store-sqlite
+
+  packages/mcp-proxy:
+    dependencies:
+      '@agentkeel/sdk':
+        specifier: workspace:*
+        version: link:../sdk
+
+  packages/policy:
+    dependencies:
+      '@agentkeel/spec':
+        specifier: workspace:*
+        version: link:../spec
+
+  packages/sdk:
+    dependencies:
+      '@agentkeel/core':
+        specifier: workspace:*
+        version: link:../core
+      '@agentkeel/policy':
+        specifier: workspace:*
+        version: link:../policy
+      '@agentkeel/spec':
+        specifier: workspace:*
+        version: link:../spec
+
+  packages/spec: {}
+
+  packages/store-sqlite:
+    dependencies:
+      '@agentkeel/core':
+        specifier: workspace:*
+        version: link:../core
+
 packages:
 
   '@babel/code-frame@7.29.20':
