@@ -24,6 +24,7 @@
     "packages/core":       { "component": "core" },
     "packages/sdk":        { "component": "sdk" },
     "packages/hub":        { "component": "hub" },
+    "packages/store-sqlite": { "component": "store-sqlite" },
     "packages/mcp-proxy":  { "component": "mcp-proxy" },
     "packages/cli":        { "component": "agentkeel" },
     "python/agentkeel":    { "component": "agentkeel-python", "release-type": "python" }
@@ -31,6 +32,6 @@
   "plugins": [
     { "type": "node-workspace" },
     { "type": "linked-versions", "groupName": "agentkeel-core",
-      "components": ["spec", "policy", "core", "sdk", "hub", "mcp-proxy", "agentkeel"] }
+      "components": ["spec", "policy", "core", "sdk", "hub", "store-sqlite", "mcp-proxy", "agentkeel"] }
   ]
 }
