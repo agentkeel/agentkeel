@@ -16,6 +16,16 @@ updates:
     labels: ["dependencies"]
     open-pull-requests-limit: 10
     versioning-strategy: increase-if-necessary
+    ignore:
+      # tsup cannot build type declarations with TypeScript 7 (ADR-0001)
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # Vite 8 pulls in MPL-2.0 lightningcss (ADR-0001)
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      # Types follow the lowest supported Node line
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: "development"
