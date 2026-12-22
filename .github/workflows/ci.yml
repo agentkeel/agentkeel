@@ -172,4 +172,4 @@ jobs:
           RESULTS: ${{ toJSON(needs.*.result) }}
         run: |
           echo "$RESULTS"
-          if echo "$RESULTS" | grep -Eq '"(failure|cancelled)"'; then exit 1; fi
+          node -e 'const r = JSON.parse(process.env.RESULTS); process.exit(Array.isArray(r) && r.length > 0 && r.every((x) => x === "success" || x === "skipped") ? 0 : 1)'
