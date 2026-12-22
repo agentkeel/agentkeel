@@ -206,7 +206,7 @@ Testing is shaped like a pyramid with two extra layers that matter for a safety 
 | Contract | Hub API matches OpenAPI; events match JSON Schemas; CLI JSON output stable | Schemathesis, Ajv, snapshot tests | Every PR |
 | Conformance | 500+ decision vectors: same input → same decision in TS and Python | Shared YAML vectors | Every PR |
 | Integration | SDK ↔ Hub ↔ SQLite; notifiers against local fakes; MCP proxy with a real MCP server | Vitest, testcontainers (Postgres) | Every PR |
-| End-to-end | Quick start on 3 OS; dashboard flows; Claude Code hook flow | Playwright, scripted shells | Every PR (smoke), nightly (full) |
+| End-to-end | Quick start on 3 OS (macOS nightly only); dashboard flows; Claude Code hook flow | Playwright, scripted shells | Every PR (smoke), nightly (full) |
 | Performance | NFR-01/02/03 budgets: decision p95, ingest throughput | tinybench/mitata, k6 for Hub | Every PR (compare to main) |
 | Chaos and failure | Hub down, disk full, notifier timeout, corrupted policy, crash mid-batch | Fault-injection harness | Nightly |
 | Security | Secrets, SAST, dependency CVEs, fuzzing of policy parser and MCP framing | CodeQL, gitleaks, Dependabot, Jazzer.js fuzz | Every PR / weekly fuzz |
@@ -222,11 +222,13 @@ Testing is shaped like a pyramid with two extra layers that matter for a safety 
 
 System flow 2 shows the CI pipeline. Every pull request and every merge-queue run executes the same workflow, so what is tested is exactly what is merged.
 
+macOS is the exception. Hosted macOS runners are often unavailable, so macOS tests run nightly and by hand (`.github/workflows/macos.yml`), not on pull requests or `main`. The system flow 2 diagram predates this.
+
 | Job | What it runs | Matrix | Budget |
 | --- | --- | --- | --- |
 | `lint` | Biome, Ruff, commitlint on PR title, actionlint on workflows, markdown links | 1 job | < 1 min |
 | `typecheck` | `tsc --build`, Pyright, API Extractor report | 1 job | < 2 min |
-| `test-ts` | Vitest unit, property, integration, conformance | Ubuntu, macOS, Windows × Node 22, 24 | < 5 min |
+| `test-ts` | Vitest unit, property, integration, conformance | Ubuntu, Windows × Node 22, 24 (macOS × Node 22, 24 nightly and by hand) | < 5 min |
 | `test-py` | pytest, Hypothesis, conformance | Ubuntu × Python 3.11, 3.12, 3.13, 3.14 | < 4 min |
 | `build` | tsup builds, dashboard build, size-limit, `pnpm pack` dry run | 1 job | < 3 min |
 | `e2e` | Quick-start smoke, Playwright dashboard, MCP proxy with reference server | Ubuntu (+ 3 OS nightly) | < 6 min |
