@@ -1,0 +1,39 @@
+{
+  "name": "agentkeel-monorepo",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test test:repo",
+    "test:repo": "vitest run --config vitest.repo.config.ts",
+    "test:watch": "vitest",
+    "typecheck": "turbo run build && tsc --build",
+    "lint": "biome check . && depcruise packages",
+    "size": "size-limit",
+    "bench": "node scripts/placeholder.mjs bench",
+    "bench:compare": "node scripts/placeholder.mjs bench:compare",
+    "conformance": "node scripts/placeholder.mjs conformance"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@size-limit/preset-small-lib": "14.3.0",
+    "@types/node": "22.20.8",
+    "@vitest/coverage-v8": "5.1.2",
+    "dependency-cruiser": "18.9.1",
+    "lefthook": "2.3.3",
+    "size-limit": "14.3.0",
+    "tsup": "9.0.0",
+    "turbo": "2.11.17",
+    "typescript": "6.0.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
+  }
+}
